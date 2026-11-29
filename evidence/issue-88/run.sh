@@ -12,6 +12,7 @@
 #   3  cancel/abort path          (cancel_terminal_merged.py)  -- no numeric bound yet, see README
 #   4  stop after UI connection loss (ui50_fault.js, live_reconnect.js)
 #   6  run-mode lock rejection    (public_goal_while_locked.py)
+#   7  Stop mid-mission           (check7_mission_stop.py, NavigateThroughPoses + engage)
 #   (5, stop after a node crash, is not implemented -- README says what it needs)
 
 set -u
@@ -36,7 +37,7 @@ require_graph() {
 }
 
 if [ "$#" -lt 1 ]; then
-  echo "usage: ./run.sh <1|2|3|4|5|6>" >&2
+  echo "usage: ./run.sh <1|2|3|4|5|6|7>" >&2
   exit 2
 fi
 
@@ -71,12 +72,17 @@ case "$1" in
     echo "      and refuses to sit in the goal-authority grace period (retry ~10 s after launch)." >&2
     DRIVE_SCRIPT="$HERE/driver_joy.py" python3 "$HERE/check5_nodecrash.py" 2>&1 | tee "$OUT/check5_$(stamp).txt"
     ;;
+  7)
+    require_graph
+    echo "NOTE: needs the stop lock released; a mission goal is refused while it is engaged." >&2
+    python3 "$HERE/check7_mission_stop.py" "${POSES:-3}" 2>&1 | tee "$OUT/check7_$(stamp).txt"
+    ;;
   6)
     require_graph
     python3 "$EVIDENCE/public_goal_while_locked.py" 2>&1 | tee "$OUT/check6_$(stamp).txt"
     ;;
   *)
-    echo "no such check: $1 (see README: 1, 2, 3, 4, 5, 6)" >&2
+    echo "no such check: $1 (see README: 1, 2, 3, 4, 5, 6, 7)" >&2
     exit 2
     ;;
 esac

@@ -1,0 +1,4 @@
+goal (50.0, 50.0) on /navigate_to_pose while released:
+Result: error_code 204 (planner failed)
+Goal finished with status: ABORTED
+odom before == odom after (0.10698014706930802, -0.006908050013362521) -> base never moved

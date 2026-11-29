@@ -37,6 +37,40 @@ Check 1 also covers the command-arbitration path end to end: `/ui/cmd_vel` 62 ms
 239 → `cmd_vel_mux` 155 → `cmd_vel_gated` 181 → `cmd_vel_smoothed` 225 → `/cmd_vel` 197, 0.117 m of
 travel, every motion source going through the arbiter.
 
+## Measured at the rc.1 release pin (`2ac4070`)
+
+The two scenarios that were still open — Stop mid-mission, and an abort-initiated stop — were run on
+the pinned release tree (`openamr-platform-sw` `2ac40702`, branch `release/2.0.0-rc.1`, 32 nodes after
+launch), not on the convenience checkout used earlier.
+
+**Stop mid-mission (check 7, `check7_mission_stop.py`).** A `NavigateThroughPoses` goal with three
+poses on the public action, accepted, base moving, then Stop engaged mid-run:
+
+| run | speed at Stop | first zero | held zero | travel after Stop | terminal | travel after release |
+|---|---|---|---|---|---|---|
+| 1 | 0.127 m/s | 820.8 ms | 820.8 ms | 0.0226 m | `CANCELED` | **0.0000 m** |
+| 2 | 0.127 m/s | 936.8 ms | 936.8 ms | 0.0170 m | `CANCELED` | **0.0000 m** |
+| 3 | 0.125 m/s | 828.3 ms | 828.3 ms | 0.0216 m | `CANCELED` | **0.0000 m** |
+
+So a mission in flight stops the base in **0.82–0.94 s** and travels **1.7–2.3 cm** past the engage,
+and releasing the stop afterwards moves it **0.0000 m** — Resume does not restart a mission. Terminal
+status is `CANCELED`, which is the honest one here: the operator stopped it.
+
+Both numbers are reported because they answer different questions: the chain reading zero is the
+control response, and the base being at rest is the physics. A detector that only reports the second,
+after a 0.4 s confirmation window, inflates the bound by up to 0.4 s — the first version of this
+harness did exactly that and reported 1000 ms.
+
+**Abort-initiated stop, the deterministic part.** A goal to (50.0, 50.0) — outside the map — fails in
+planning and ends `ABORTED` with `error_code 204`, and odom is **byte-identical before and after**: the
+base never moves, so the bound is trivially zero. That is the fail-closed shape, and it is all that can
+be induced on demand here.
+
+**Abort *while moving* is still unmeasured**, and it is the one that matters: an abort that arrives
+mid-drive is the `#207` station-approach case, which fires roughly once in 12–15 launches. It cannot be
+scheduled, so it needs a run that keeps attempting the station approach until it fires and records the
+time from the `ABORTED` status to rest each time — a statistical answer, not a single sample.
+
 ## The two runs that closed the gaps were made on a second head
 
 Checks 1, 2, 4 and 6 were measured on the merged pair (`3aa17d2f` / `21e95b9e`). Checks 3 and 5 were
