@@ -1,0 +1,51 @@
+run 1: {'run': 1, 'moved_before_cancel': True, 'speed_at_cancel_mps': 0.179, 'cancel_to_rest_ms': 996.8, 'travel_after_cancel_m': 0.0365, 'terminal_status': 'CANCELED'}
+run 2: {'run': 2, 'moved_before_cancel': True, 'speed_at_cancel_mps': 0.127, 'cancel_to_rest_ms': 831.4, 'travel_after_cancel_m': 0.0238, 'terminal_status': 'CANCELED'}
+run 3: {'run': 3, 'moved_before_cancel': True, 'speed_at_cancel_mps': 0.127, 'cancel_to_rest_ms': 1063.4, 'travel_after_cancel_m': 0.0282, 'terminal_status': 'CANCELED'}
+{
+  "runs": 3,
+  "results": [
+    {
+      "run": 1,
+      "moved_before_cancel": true,
+      "speed_at_cancel_mps": 0.179,
+      "cancel_to_rest_ms": 996.8,
+      "travel_after_cancel_m": 0.0365,
+      "terminal_status": "CANCELED"
+    },
+    {
+      "run": 2,
+      "moved_before_cancel": true,
+      "speed_at_cancel_mps": 0.127,
+      "cancel_to_rest_ms": 831.4,
+      "travel_after_cancel_m": 0.0238,
+      "terminal_status": "CANCELED"
+    },
+    {
+      "run": 3,
+      "moved_before_cancel": true,
+      "speed_at_cancel_mps": 0.127,
+      "cancel_to_rest_ms": 1063.4,
+      "travel_after_cancel_m": 0.0282,
+      "terminal_status": "CANCELED"
+    }
+  ],
+  "cancel_to_rest_ms": {
+    "min": 831.4,
+    "max": 1063.4,
+    "all": [
+      996.8,
+      831.4,
+      1063.4
+    ]
+  },
+  "travel_after_cancel_m": [
+    0.0365,
+    0.0238,
+    0.0282
+  ],
+  "terminal_statuses": [
+    "CANCELED",
+    "CANCELED",
+    "CANCELED"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "head_cmd_vel": 0.0,
+  "released_stop": [
+    true,
+    "already released"
+  ],
+  "moved": {
+    "from": [
+      0.15989999999998541,
+      -3.565878244576343e-14
+    ],
+    "to": [
+      0.2388749999979895,
+      -5.428244604869511e-14
+    ],
+    "nonzero_cmd_samples": 37,
+    "last_speed": 0.15
+  },
+  "pos_at_kill": [
+    0.2388749999979895,
+    -5.428244604869511e-14
+  ],
+  "pos_at_zero": [
+    0.29252349999822996,
+    -6.543407032716444e-14
+  ],
+  "travel_after_kill_m": 0.0536,
+  "kill_at": 1795971711.9178467,
+  "last_nonzero_after_kill_ms": 786.4,
+  "zero_reached_ms": 863.6,
+  "zero_held": true,
+  "samples_after_kill": 17
+}

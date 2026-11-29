@@ -36,7 +36,7 @@ require_graph() {
 }
 
 if [ "$#" -lt 1 ]; then
-  echo "usage: ./run.sh <1|2|3|4|6>   (5 is a documented gap; see README)" >&2
+  echo "usage: ./run.sh <1|2|3|4|5|6>" >&2
   exit 2
 fi
 
@@ -55,8 +55,8 @@ case "$1" in
     ;;
   3)
     require_graph
-    echo "NOTE: this exercises the cancel path; it does not produce a numeric abort bound (README)." >&2
-    python3 "$EVIDENCE/cancel_terminal_merged.py" 2>&1 | tee "$OUT/check3_$(stamp).txt"
+    echo "NOTE: bounds a cancel, not an abort-initiated stop (README)." >&2
+    python3 "$HERE/check3_abort_bound.py" "${RUNS:-3}" 2>&1 | tee "$OUT/check3_$(stamp).txt"
     ;;
   4)
     require_graph
@@ -65,12 +65,18 @@ case "$1" in
     node "$EVIDENCE/ui50_fault.js" --host "$UI_HOST" --port "$UI_PORT" 2>&1 | tee "$OUT/check4_$(stamp).txt"
     node "$EVIDENCE/live_reconnect.js" --host "$UI_HOST" --port "$UI_PORT" 2>&1 | tee -a "$OUT/check4_$(stamp).txt"
     ;;
+  5)
+    require_graph
+    echo "NOTE: kills the producer node, not the transport. Needs the stop lock released first," >&2
+    echo "      and refuses to sit in the goal-authority grace period (retry ~10 s after launch)." >&2
+    DRIVE_SCRIPT="$HERE/driver_joy.py" python3 "$HERE/check5_nodecrash.py" 2>&1 | tee "$OUT/check5_$(stamp).txt"
+    ;;
   6)
     require_graph
     python3 "$EVIDENCE/public_goal_while_locked.py" 2>&1 | tee "$OUT/check6_$(stamp).txt"
     ;;
   *)
-    echo "no such check: $1 (see README: 1, 2, 3, 4, 6; 5 is a documented gap)" >&2
+    echo "no such check: $1 (see README: 1, 2, 3, 4, 5, 6)" >&2
     exit 2
     ;;
 esac
