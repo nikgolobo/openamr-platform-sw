@@ -66,10 +66,21 @@ planning and ends `ABORTED` with `error_code 204`, and odom is **byte-identical 
 base never moves, so the bound is trivially zero. That is the fail-closed shape, and it is all that can
 be induced on demand here.
 
-**Abort *while moving* is still unmeasured**, and it is the one that matters: an abort that arrives
-mid-drive is the `#207` station-approach case, which fires roughly once in 12–15 launches. It cannot be
-scheduled, so it needs a run that keeps attempting the station approach until it fires and records the
-time from the `ABORTED` status to rest each time — a statistical answer, not a single sample.
+**Abort *while moving* is still unmeasured**, and it is the one that matters. Its base rate depends on
+which scenario is counted, and the two figures in circulation are not the same measurement:
+
+| figure | source | what it counts |
+|---|---|---|
+| **3 of 12 launches** (~1 in 4) | `#207`, as reported in the 25 Nov status | cancel-and-resume aborts, per launch of that scenario |
+| **about 1 in 12 to 15** | `RELEASE_NOTES.md` "Station approach" limitation (root cause `#201`) | station-approach runs that stop a few centimetres short and abort |
+
+Kunal's own runs for the mechanism sit nearer **1 in 4 to 5**. Quote the rate with the scenario it came
+from, or the two get conflated — an earlier version of this line used the 1-in-12-15 figure as if it were
+the cancel/resume rate, which it is not.
+
+It cannot be scheduled either way, so it needs a run that keeps attempting the scenario until it fires and
+records the time from the `ABORTED` status to rest each time — a statistical answer, not a single sample.
+Carried forward as its own tracked item against `#207` rather than left open here.
 
 ## The two runs that closed the gaps were made on a second head
 
